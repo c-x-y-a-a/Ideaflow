@@ -1,0 +1,2 @@
+"""Creative Library application services."""
+

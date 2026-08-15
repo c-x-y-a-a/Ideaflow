@@ -1,0 +1,4 @@
+﻿# Backend dependency fallback for users who cannot use uv.
+# Recommended setup still uses backend/uv.lock via setup.ps1/setup.sh.
+-e ./backend/packages/harness
+-e ./backend

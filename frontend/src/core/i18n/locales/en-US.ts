@@ -1,0 +1,1050 @@
+import {
+  CompassIcon,
+  GraduationCapIcon,
+  ImageIcon,
+  MicroscopeIcon,
+  PenLineIcon,
+  ShapesIcon,
+  SparklesIcon,
+  VideoIcon,
+} from "lucide-react";
+
+import type { Translations } from "./types";
+
+export const enUS: Translations = {
+  // Locale meta
+  locale: {
+    localName: "English",
+  },
+
+  // Common
+  common: {
+    home: "Home",
+    settings: "Settings",
+    delete: "Delete",
+    edit: "Edit",
+    rename: "Rename",
+    share: "Share",
+    openInNewWindow: "Open in new window",
+    close: "Close",
+    more: "More",
+    search: "Search",
+    loadMore: "Load more",
+    download: "Download",
+    thinking: "Thinking",
+    artifacts: "Artifacts",
+    public: "Public",
+    custom: "Custom",
+    notAvailableInDemoMode: "Not available in demo mode",
+    loading: "Loading...",
+    version: "Version",
+    lastUpdated: "Last updated",
+    code: "Code",
+    preview: "Preview",
+    cancel: "Cancel",
+    save: "Save",
+    install: "Install",
+    create: "Create",
+    import: "Import",
+    export: "Export",
+    exportAsMarkdown: "Export as Markdown",
+    exportAsJSON: "Export as JSON",
+    exportSuccess: "Conversation exported",
+    regenerate: "Regenerate",
+    branch: "Branch conversation",
+    showArtifacts: "Show artifacts of this conversation",
+  },
+
+  // Home
+  home: {
+    docs: "Docs",
+    blog: "Blog",
+  },
+
+  // Welcome
+  welcome: {
+    greeting: "Hello, again!",
+    description:
+      "Welcome to 🦌 DeerFlow, an open source super agent. With built-in and custom skills, DeerFlow helps you search on the web, analyze data, and generate artifacts like slides, web pages and do almost anything.",
+
+    createYourOwnSkill: "Create Your Own Skill",
+    createYourOwnSkillDescription:
+      "Create your own skill to release the power of DeerFlow. With customized skills,\nDeerFlow can help you search on the web, analyze data, and generate\n artifacts like slides, web pages and do almost anything.",
+  },
+
+  // Clipboard
+  clipboard: {
+    copyToClipboard: "Copy to clipboard",
+    copiedToClipboard: "Copied to clipboard",
+    failedToCopyToClipboard: "Failed to copy to clipboard",
+    linkCopied: "Link copied to clipboard",
+  },
+
+  // Citations
+  citations: {
+    sourcesSummary: (count) =>
+      `Used ${count} ${count === 1 ? "source" : "sources"}`,
+    citeCount: (count) => `${count} ${count === 1 ? "cite" : "cites"}`,
+    copyReference: (title) => `Copy ${title} reference`,
+    copiedReference: (title) => `Copied ${title} reference`,
+  },
+
+  // Workspace Changes
+  workspaceChanges: {
+    title: "Workspace changes",
+    editedTitle: (count) => `Edited ${count} ${count === 1 ? "file" : "files"}`,
+    badge: (count, additions, deletions) =>
+      `${count} ${count === 1 ? "file" : "files"} changed +${additions} -${deletions}`,
+    viewChanges: "View changes",
+    created: "Created",
+    modified: "Modified",
+    deleted: "Deleted",
+    openFile: "Open file",
+    loading: "Loading workspace changes...",
+    noChanges: "No workspace changes recorded.",
+    diffUnavailable: "Diff unavailable",
+    binaryUnavailable: "Binary file. Diff unavailable.",
+    largeUnavailable: "Large file. Diff omitted.",
+    sensitiveUnavailable: "Sensitive path. Content hidden.",
+    truncatedUnavailable: "Diff omitted because the change set is too large.",
+    truncatedSummary: "Some changes were truncated.",
+  },
+
+  // Input Box
+  inputBox: {
+    placeholder: "How can I assist you today?",
+    createSkillPrompt:
+      "We're going to build a new skill step by step with `skill-creator`. To start, what do you want this skill to do?",
+    addAttachments: "Add attachments",
+    mode: "Mode",
+    flashMode: "Flash",
+    flashModeDescription: "Fast and efficient, but may not be accurate",
+    reasoningMode: "Reasoning",
+    reasoningModeDescription:
+      "Reasoning before action, balance between time and accuracy",
+    proMode: "Pro",
+    proModeDescription:
+      "Reasoning, planning and executing, get more accurate results, may take more time",
+    ultraMode: "Ultra",
+    ultraModeDescription:
+      "Pro mode with subagents to divide work; best for complex multi-step tasks",
+    reasoningEffort: "Reasoning Effort",
+    reasoningEffortMinimal: "Minimal",
+    reasoningEffortMinimalDescription: "Retrieval + Direct Output",
+    reasoningEffortLow: "Low",
+    reasoningEffortLowDescription: "Simple Logic Check + Shallow Deduction",
+    reasoningEffortMedium: "Medium",
+    reasoningEffortMediumDescription:
+      "Multi-layer Logic Analysis + Basic Verification",
+    reasoningEffortHigh: "High",
+    reasoningEffortHighDescription:
+      "Full-dimensional Logic Deduction + Multi-path Verification + Backward Check",
+    searchModels: "Search models...",
+    surpriseMe: "Surprise",
+    surpriseMePrompt: "Surprise me",
+    followupLoading: "Generating follow-up questions...",
+    followupConfirmTitle: "Send suggestion?",
+    followupConfirmDescription:
+      "You already have text in the input. Choose how to send it.",
+    followupConfirmAppend: "Append & send",
+    followupConfirmReplace: "Replace & send",
+    suggestionPlaceholderRequired:
+      "Replace the suggestion placeholder before sending.",
+    goalCommandDescription: "Set, show, or clear an active goal",
+    compactCommandDescription:
+      "Compact earlier context while keeping the full chat visible",
+    goalLabel: "Goal",
+    goalContinuing: "Continuing {count}/{max}",
+    goalContinuationTooltip:
+      "Auto-continued {count}/{max} times toward the goal; stops at the limit.",
+    goalSet: "Goal set.",
+    goalCleared: "Goal cleared.",
+    goalNone: "No active goal.",
+    goalActive: "Active goal: {goal}",
+    goalFailed: "Goal command failed.",
+    compactSuccess:
+      "Earlier context compacted. The full chat remains visible; future model calls will use the summary and recent messages.",
+    compactSkipped: "The current context does not need compaction yet.",
+    compactFailed: "Context compaction failed.",
+    suggestions: [
+      {
+        suggestion: "Write",
+        prompt: "Write a blog post about the latest trends on [topic]",
+        icon: PenLineIcon,
+      },
+      {
+        suggestion: "Research",
+        prompt:
+          "Conduct a deep dive research on [topic], and summarize the findings.",
+        icon: MicroscopeIcon,
+      },
+      {
+        suggestion: "Collect",
+        prompt: "Collect data from [source] and create a report.",
+        icon: ShapesIcon,
+      },
+      {
+        suggestion: "Learn",
+        prompt: "Learn about [topic] and create a tutorial.",
+        icon: GraduationCapIcon,
+      },
+    ],
+    suggestionsCreate: [
+      {
+        suggestion: "Webpage",
+        prompt: "Create a webpage about [topic]",
+        icon: CompassIcon,
+      },
+      {
+        suggestion: "Image",
+        prompt: "Create an image about [topic]",
+        icon: ImageIcon,
+      },
+      {
+        suggestion: "Video",
+        prompt: "Create a video about [topic]",
+        icon: VideoIcon,
+      },
+      {
+        type: "separator",
+      },
+      {
+        suggestion: "Skill",
+        prompt:
+          "We're going to build a new skill step by step with `skill-creator`. To start, what do you want this skill to do?",
+        icon: SparklesIcon,
+      },
+    ],
+    pleaseWaitStreaming: "Please wait for the current response to finish.",
+  },
+
+  // Sidebar
+  sidebar: {
+    newChat: "New chat",
+    chats: "Chats",
+    channels: "Channels",
+    recentChats: "Recent chats",
+    demoChats: "Demo chats",
+    agents: "Agents",
+    creativeLibrary: "Knowledge base",
+    assetLibrary: "Asset library",
+    scheduledTasks: "Scheduled tasks",
+    agentsDisabledTooltip: "Feature not enabled",
+  },
+
+  assetLibrary: {
+    title: "Asset library",
+    subtitle: "Store reusable images, videos, characters, scenes, and references.",
+    emptyTitle: "No assets yet",
+    emptyDescription: "Upload image or video assets to build your creation library.",
+    upload: {
+      title: "Upload asset",
+      titlePlaceholder: "Asset name",
+        categoryPlaceholder: "Category, e.g. character, scene, object, reference",
+        tagsPlaceholder: "Tags, comma separated",
+        descriptionPlaceholder: "Description for the agent, e.g. subject, scene, style, use case",
+        notesPlaceholder: "Notes",
+        autoAnalyze: "Generate AI description after upload",
+        submit: "Upload",
+        success: "Asset uploaded",
+      },
+    filters: {
+      searchPlaceholder: "Search names, tags, categories, or notes",
+      categoryPlaceholder: "Filter by category",
+      all: "All",
+      images: "Images",
+      videos: "Videos",
+    },
+    types: {
+      image: "Image",
+      video: "Video",
+    },
+      actions: {
+        analyze: "AI describe",
+        analyzing: "Describing",
+        delete: "Delete",
+      },
+      description: {
+        manual: "Manual",
+        ai: "AI",
+        none: "No description yet",
+        pending: "AI description is running",
+        failed: "AI description failed",
+      },
+      errors: {
+        load: "Failed to load assets",
+        upload: "Failed to upload asset",
+        analyze: "Failed to analyze asset",
+        delete: "Failed to delete asset",
+      },
+  },
+
+  // Creative library
+  creativeLibrary: {
+    title: "Creative library",
+    subtitle: "Collect video ideas, hooks, and reusable creation patterns.",
+    libraries: {
+      create: "New library",
+      createDescription: "Create a separate space for one video category.",
+      namePlaceholder: "Library name",
+      descriptionPlaceholder: "Description",
+      empty: "No creative libraries",
+      emptyDescription: "Create a library before importing video ideas.",
+      noDescription: "No description",
+      open: "Open",
+      back: "All libraries",
+      backendLocal: "Local",
+      backendRagflow: "RAGFlow",
+      backendFastgpt: "FastGPT",
+      fastgptDatasetIdPlaceholder: "FastGPT knowledge-base datasetId",
+    },
+    import: {
+      title: "Import video URL",
+      urlPlaceholder: "Paste a video URL",
+      tagsPlaceholder: "Tags, comma separated",
+      notesPlaceholder: "Notes",
+      submit: "Import",
+      downloading: "Download video",
+      queued: "Import job queued",
+    },
+    searchPlaceholder: "Search ideas, hooks, or tags",
+    emptyTitle: "No creative ideas yet",
+    emptyDescription: "Import a video URL to build the first idea.",
+    loadFailed: "Failed to load creative ideas",
+    noSelection: "No creative idea selected",
+    status: {
+      ready: "Ready",
+      ready_with_warnings: "Ready with warnings",
+    },
+    externalStatus: {
+      local: "Local",
+      ragflowSynced: "RAGFlow synced",
+      ragflowFailed: "RAGFlow failed",
+      ragflowSkipped: "RAGFlow skipped",
+      fastgptSynced: "FastGPT synced",
+      fastgptFailed: "FastGPT failed",
+      fastgptSkipped: "FastGPT skipped",
+    },
+    detail: {
+      hook: "Hook",
+      painPoint: "Pain point",
+      viralPoints: "Viral points",
+      scriptStructure: "Script structure",
+      template: "Reusable template",
+      visualStyle: "Visual style",
+      audioStyle: "Audio style",
+      targetAudience: "Target audience",
+      chunks: "RAG chunks",
+      warning: "Warning",
+    },
+    actions: {
+      delete: "Delete",
+    },
+    deleteConfirm: "Delete this creative idea? This cannot be undone.",
+    errors: {
+      import: "Failed to import video",
+      createLibrary: "Failed to create creative library",
+      delete: "Failed to delete creative idea",
+    },
+  },
+
+  // Scheduled tasks
+  scheduledTasks: {
+    scheduleType: {
+      cron: "Recurring",
+      once: "One-time",
+    },
+    preset: {
+      label: "Repeat",
+      hourly: "Hourly",
+      daily: "Daily",
+      weekly: "Weekly",
+      monthly: "Monthly",
+      custom: "Custom cron",
+    },
+    fields: {
+      minute: "Minute",
+      time: "Time",
+      weekday: "On",
+      dayOfMonth: "Day of month",
+      cron: "Cron expression",
+      cronPlaceholder: "0 9 * * *",
+      runAt: "Run at",
+      timezone: "Timezone",
+    },
+    weekdays: {
+      mon: "Mon",
+      tue: "Tue",
+      wed: "Wed",
+      thu: "Thu",
+      fri: "Fri",
+      sat: "Sat",
+      sun: "Sun",
+    },
+    preview: "Preview",
+    cronHelp: "Open crontab.guru",
+    create: {
+      title: "Create scheduled task",
+      taskTitle: "Task title",
+      prompt: "Prompt",
+      submit: "Create",
+      fillRequired: "Fill all required fields",
+    },
+    context: {
+      fresh: "Fresh thread",
+      reuse: "Reuse thread",
+      threadIdPlaceholder: "Thread ID",
+    },
+    filters: {
+      allStatuses: "All statuses",
+      enabled: "Enabled",
+      paused: "Paused",
+      completed: "Completed",
+      failed: "Failed",
+      allTypes: "All types",
+      cron: "Cron",
+      once: "Once",
+    },
+    detail: {
+      contextMode: "Context mode",
+      thread: "Thread",
+      lastThread: "Last thread",
+      schedule: "Schedule",
+      nextRun: "Next run",
+      lastRun: "Last run",
+      lastRunId: "Last run id",
+      lastError: "Last error",
+      runsCount: "{count} runs",
+      runsCountOne: "{count} run",
+      noRuns: "No runs yet",
+      noSelection: "No scheduled task selected",
+      filteredByThread: "Filtered by thread: {id}",
+      loadFailed: "Failed to load scheduled tasks",
+    },
+    actions: {
+      edit: "Edit",
+      cancelEdit: "Cancel edit",
+      pause: "Pause",
+      resume: "Resume",
+      trigger: "Trigger now",
+      delete: "Delete",
+    },
+    deleteConfirm:
+      "Are you sure you want to delete this scheduled task? This action cannot be undone.",
+    errors: {
+      create: "Failed to create scheduled task",
+      update: "Failed to update scheduled task",
+      pause: "Failed to pause scheduled task",
+      resume: "Failed to resume scheduled task",
+      trigger: "Failed to trigger scheduled task",
+      delete: "Failed to delete scheduled task",
+    },
+    edit: {
+      titlePlaceholder: "Edit title",
+      promptPlaceholder: "Edit prompt",
+      submit: "Save edit",
+    },
+    status: {
+      enabled: "Enabled",
+      paused: "Paused",
+      running: "Running",
+      completed: "Completed",
+      failed: "Failed",
+      cancelled: "Cancelled",
+    },
+    runTrigger: { scheduled: "scheduled", manual: "manual" },
+    runStatus: {
+      queued: "Queued",
+      running: "Running",
+      success: "Success",
+      failed: "Failed",
+      skipped: "Skipped",
+      interrupted: "Interrupted",
+    },
+    recipes: {
+      label: "Quick create",
+      trending: {
+        title: "GitHub Trending daily",
+        desc: "Summarize today's top 10 trending repos",
+      },
+      news: {
+        title: "Daily tech news digest",
+        desc: "Collect and summarize the day's top tech news",
+      },
+      issues: {
+        title: "GitHub Issue triage",
+        desc: "Triage a repo's open issues (fill in {{repo}})",
+      },
+      weekly: {
+        title: "Weekly report",
+        desc: "Compile a weekly summary, every Monday",
+      },
+    },
+  },
+
+  // Agents
+  agents: {
+    title: "Agents",
+    description:
+      "Create and manage custom agents with specialized prompts and capabilities.",
+    newAgent: "New Agent",
+    emptyTitle: "No custom agents yet",
+    emptyDescription:
+      "Create your first custom agent with a specialized system prompt.",
+    featureDisabledTitle: "Agents feature is not enabled",
+    featureDisabledDescription:
+      "This feature is not enabled on this server. Please contact your administrator.",
+    chat: "Chat",
+    delete: "Delete",
+    deleteConfirm:
+      "Are you sure you want to delete this agent? This action cannot be undone.",
+    deleteSuccess: "Agent deleted",
+    newChat: "New chat",
+    createPageTitle: "Design your Agent",
+    createPageSubtitle:
+      "Describe the agent you want — I'll help you create it through conversation.",
+    nameStepTitle: "Name your new Agent",
+    nameStepHint:
+      "Letters, digits, and hyphens only — stored lowercase (e.g. code-reviewer)",
+    nameStepPlaceholder: "e.g. code-reviewer",
+    nameStepContinue: "Continue",
+    nameStepInvalidError:
+      "Invalid name — use only letters, digits, and hyphens",
+    nameStepAlreadyExistsError: "An agent with this name already exists",
+    nameStepNetworkError:
+      "Network request failed — check your network or backend connection",
+    nameStepCheckError: "Could not verify name availability — please try again",
+    nameStepCheckErrorWithDetail: "Name check failed: {detail}",
+    nameStepApiDisabledError:
+      "Custom agent management is not enabled on this server. Please contact your administrator.",
+    nameStepBootstrapMessage:
+      "The new custom agent name is {name}. Help me design its purpose, behavior, and SOUL.md before saving it.",
+    save: "Save agent",
+    saving: "Saving agent...",
+    saveRequested:
+      "Save requested. DeerFlow is generating and saving an initial version now.",
+    saveHint:
+      "You can save this agent at any time from the top-right menu, even if this is only a first draft.",
+    saveCommandMessage:
+      "Please save this custom agent now based on everything we have discussed so far. Treat this as my explicit confirmation to save. If some details are still missing, make reasonable assumptions, generate a concise first SOUL.md in English, and call setup_agent immediately without asking me for more confirmation.",
+    agentCreatedPendingRefresh:
+      "The agent was created, but DeerFlow could not load it yet. Please refresh this page in a moment.",
+    more: "More actions",
+    agentCreated: "Agent created!",
+    startChatting: "Start chatting",
+    backToGallery: "Back to Gallery",
+  },
+
+  // Breadcrumb
+  breadcrumb: {
+    workspace: "Workspace",
+    chats: "Chats",
+  },
+
+  // Workspace
+  workspace: {
+    officialWebsite: "DeerFlow's official website",
+    githubTooltip: "DeerFlow on GitHub",
+    settingsAndMore: "Settings and more",
+    visitGithub: "DeerFlow on GitHub",
+    reportIssue: "Report an issue",
+    contactUs: "Contact us",
+    about: "About DeerFlow",
+    logout: "Log out",
+    gatewayUnavailable: "Gateway is temporarily unavailable.",
+    gatewayUnavailableRetrying: "Retrying in the background…",
+  },
+
+  // Conversation
+  conversation: {
+    noMessages: "No messages yet",
+    startConversation: "Start a conversation to see messages here",
+    branchCreated: "Conversation branch created",
+    branchFailed: "Failed to branch conversation.",
+  },
+
+  // Chats
+  chats: {
+    searchChats: "Search chats",
+    loadMoreToSearch: "Load more to search older conversations",
+    loadingMore: "Loading more...",
+    loadOlderChats: "Load older chats",
+  },
+
+  // Sidecar
+  sidecar: {
+    title: "Side chat",
+    open: "Open side chat",
+    close: "Close side chat",
+    delete: "Delete side chat",
+    deleteConfirm:
+      "Are you sure you want to delete this side chat? This action cannot be undone. To simply hide it, use the side chat toggle in the header instead.",
+    deleteSuccess: "Side chat deleted",
+    deleteFailed: "Failed to delete side chat.",
+    addToConversation: "Add to conversation",
+    askInSideChat: "Ask in side chat",
+    reference: "Reference",
+    selectedTextFragment: "{count} selected text fragment",
+    selectedTextFragments: "{count} selected text fragments",
+    clearReferences: "Clear selected references",
+    emptyTitle: "Ask a follow-up",
+    emptyDescription: "Ask a follow-up grounded in the referenced text.",
+    placeholder: "Ask a deeper follow-up...",
+    send: "Send",
+    sendFailed: "Failed to send side chat message.",
+    noContext: "No context selected",
+    continuing: "Continue in this side chat",
+    selectionCrossesMessages:
+      "Selection spans multiple messages. Select text within a single reply to quote it.",
+  },
+
+  // Channels
+  channels: {
+    title: "Channels",
+    connect: "Connect",
+    modify: "Modify",
+    reconnect: "Reconnect",
+    disconnect: "Disconnect",
+    connected: "Connected",
+    notConnected: "Not connected",
+    pending: "Pending",
+    revoked: "Disconnected",
+    disabled: "Disabled",
+    unconfigured: "Not configured",
+    unavailable: "Channel connections are unavailable right now.",
+    unavailableShort: "Unavailable",
+    setupTitle: (name: string) => `Connect ${name}`,
+    setupEditTitle: (name: string) => `Modify ${name}`,
+    setupDescription:
+      "Enter the values needed by this server process. They are not written to config.yaml.",
+    saveAndConnect: "Save and connect",
+    saveChanges: "Save changes",
+    descriptions: {
+      telegram: "Telegram direct messages through your DeerFlow bot.",
+      slack: "Slack workspace messages and mentions.",
+      discord: "Discord server messages through your DeerFlow bot.",
+      feishu: "Feishu and Lark messages through your DeerFlow app.",
+      dingtalk: "DingTalk Stream Push messages through your DeerFlow bot.",
+      wechat: "WeChat iLink messages through your DeerFlow bot.",
+      wecom: "WeCom messages through your DeerFlow AI bot.",
+    },
+    connectedAs: (name: string) => `Connected as ${name}.`,
+  },
+
+  // Page titles (document title)
+  pages: {
+    appName: "DeerFlow",
+    chats: "Chats",
+    newChat: "New chat",
+    untitled: "Untitled",
+  },
+
+  // Tool calls
+  toolCalls: {
+    moreSteps: (count: number) => `${count} more step${count === 1 ? "" : "s"}`,
+    lessSteps: "Less steps",
+    executeCommand: "Execute command",
+    presentFiles: "Present files",
+    needYourHelp: "Need your help",
+    useTool: (toolName: string) => `Use "${toolName}" tool`,
+    searchFor: (query: string) => `Search for "${query}"`,
+    searchForRelatedInfo: "Search for related information",
+    searchForRelatedImages: "Search for related images",
+    searchForRelatedImagesFor: (query: string) =>
+      `Search for related images for "${query}"`,
+    searchOnWebFor: (query: string) => `Search on the web for "${query}"`,
+    viewWebPage: "View web page",
+    listFolder: "List folder",
+    readFile: "Read file",
+    writeFile: "Write file",
+    clickToViewContent: "Click to view file content",
+    writeTodos: "Update to-do list",
+    skillInstallTooltip: "Install skill and make it available to DeerFlow",
+  },
+
+  humanInput: {
+    answered: "Answered",
+    pending: "Sending...",
+    readOnly: "Read only",
+    otherLabel: "Other answer",
+    otherPlaceholder: "Type another answer...",
+    submit: "Submit",
+    emptyError: "Enter an answer before submitting.",
+    answeredValue: (value: string) => `Answered: ${value}`,
+  },
+
+  // Subtasks
+  uploads: {
+    uploading: "Uploading...",
+    uploadingFiles: "Uploading files, please wait...",
+    limitsHint: (maxFiles: number, maxFileSize: string, maxTotalSize: string) =>
+      `Add attachments (up to ${maxFiles} files, ${maxFileSize} each, ${maxTotalSize} total). Most regular file types are supported; compress macOS .app bundles first.`,
+    filesTooLarge: (files: string, maxFileSize: string) =>
+      `Files exceeding the ${maxFileSize} per-file limit were not added: ${files}.`,
+    tooManyFiles: (count: number, maxFiles: number) =>
+      `${count} file${count === 1 ? " was" : "s were"} not added. You can attach up to ${maxFiles} files at once.`,
+    totalSizeTooLarge: (count: number, maxTotalSize: string) =>
+      `${count} file${count === 1 ? " was" : "s were"} not added. Attachments can total up to ${maxTotalSize}.`,
+  },
+
+  subtasks: {
+    subtask: "Subtask",
+    executing: (count: number) =>
+      `Executing ${count === 1 ? "" : count + " "}subtask${count === 1 ? "" : "s in parallel"}`,
+    in_progress: "Running subtask",
+    completed: "Subtask completed",
+    failed: "Subtask failed",
+  },
+
+  // Token Usage
+  tokenUsage: {
+    title: "Token Usage",
+    label: "Tokens",
+    input: "Input",
+    output: "Output",
+    total: "Total",
+    view: "Display",
+    unavailable:
+      "No token usage yet. Usage appears only after a successful model response when the provider returns usage_metadata.",
+    unavailableShort: "No usage returned",
+    note: "Header totals use persisted thread usage, plus visible in-flight usage while a run is still streaming. Per-turn and debug usage come from currently visible messages only. Totals may differ from provider billing pages.",
+    presets: {
+      off: "Off",
+      summary: "Summary",
+      perTurn: "Per turn",
+      debug: "Debug",
+    },
+    presetDescriptions: {
+      off: "Hide token usage in the header and conversation.",
+      summary: "Show only the current conversation total in the header.",
+      perTurn:
+        "Show the header total and one token summary per assistant turn.",
+      debug: "Show the header total and step-level token debugging details.",
+    },
+    finalAnswer: "Final answer",
+    stepTotal: "Step total",
+    sharedAttribution: "Shared across multiple actions in this step",
+    subagent: (description: string) => `Subagent: ${description}`,
+    startTodo: (content: string) => `Start To-do: ${content}`,
+    completeTodo: (content: string) => `Complete To-do: ${content}`,
+    updateTodo: (content: string) => `Update To-do: ${content}`,
+    removeTodo: (content: string) => `Remove To-do: ${content}`,
+  },
+
+  // Shortcuts
+  shortcuts: {
+    searchActions: "Search actions...",
+    noResults: "No results found.",
+    actions: "Actions",
+    keyboardShortcuts: "Keyboard Shortcuts",
+    keyboardShortcutsDescription:
+      "Navigate DeerFlow faster with keyboard shortcuts.",
+    openCommandPalette: "Open Command Palette",
+    toggleSidebar: "Toggle Sidebar",
+  },
+
+  // Settings
+  settings: {
+    title: "Settings",
+    description: "Adjust how DeerFlow looks and behaves for you.",
+    sections: {
+      account: "Account",
+      appearance: "Appearance",
+      channels: "Channels",
+      integrations: "Config",
+      memory: "Memory",
+      tools: "Tools",
+      skills: "Skills",
+      notification: "Notification",
+      about: "About",
+    },
+    memory: {
+      title: "Memory",
+      description:
+        "DeerFlow automatically learns from your conversations in the background. These memories help DeerFlow understand you better and deliver a more personalized experience.",
+      empty: "No memory data to display.",
+      rawJson: "Raw JSON",
+      exportButton: "Export memory",
+      exportSuccess: "Memory exported",
+      importButton: "Import memory",
+      importConfirmTitle: "Import memory?",
+      importConfirmDescription:
+        "This will overwrite your current memory with the selected JSON backup.",
+      importFileLabel: "Selected file",
+      importInvalidFile:
+        "Failed to read the selected memory file. Please choose a valid JSON export.",
+      importSuccess: "Memory imported",
+      manualFactSource: "Manual",
+      addFact: "Add fact",
+      addFactTitle: "Add memory fact",
+      editFactTitle: "Edit memory fact",
+      addFactSuccess: "Fact created",
+      editFactSuccess: "Fact updated",
+      clearAll: "Clear all memory",
+      clearAllConfirmTitle: "Clear all memory?",
+      clearAllConfirmDescription:
+        "This will remove all saved summaries and facts. This action cannot be undone.",
+      clearAllSuccess: "All memory cleared",
+      factDeleteConfirmTitle: "Delete this fact?",
+      factDeleteConfirmDescription:
+        "This fact will be removed from memory immediately. This action cannot be undone.",
+      factDeleteSuccess: "Fact deleted",
+      factContentLabel: "Content",
+      factCategoryLabel: "Category",
+      factConfidenceLabel: "Confidence",
+      factContentPlaceholder: "Describe the memory fact you want to save",
+      factCategoryPlaceholder: "context",
+      factConfidenceHint: "Use a number between 0 and 1.",
+      factSave: "Save fact",
+      factValidationContent: "Fact content cannot be empty.",
+      factValidationConfidence: "Confidence must be a number between 0 and 1.",
+      noFacts: "No saved facts yet.",
+      summaryReadOnly:
+        "Summary sections are read-only for now. You can currently add, edit, or delete individual facts, or clear all memory.",
+      memoryFullyEmpty: "No memory saved yet.",
+      factPreviewLabel: "Fact to delete",
+      searchPlaceholder: "Search memory",
+      filterAll: "All",
+      filterFacts: "Facts",
+      filterSummaries: "Summaries",
+      noMatches: "No matching memory found.",
+      markdown: {
+        overview: "Overview",
+        userContext: "User context",
+        work: "Work",
+        personal: "Personal",
+        topOfMind: "Top of mind",
+        historyBackground: "History",
+        recentMonths: "Recent months",
+        earlierContext: "Earlier context",
+        longTermBackground: "Long-term background",
+        updatedAt: "Updated at",
+        facts: "Facts",
+        empty: "(empty)",
+        table: {
+          category: "Category",
+          confidence: "Confidence",
+          confidenceLevel: {
+            veryHigh: "Very high",
+            high: "High",
+            normal: "Normal",
+            unknown: "Unknown",
+          },
+          content: "Content",
+          source: "Source",
+          createdAt: "CreatedAt",
+          view: "View",
+        },
+      },
+    },
+    appearance: {
+      themeTitle: "Theme",
+      themeDescription:
+        "Choose how the interface follows your device or stays fixed.",
+      system: "System",
+      light: "Light",
+      dark: "Dark",
+      systemDescription: "Match the operating system preference automatically.",
+      lightDescription: "Bright palette with higher contrast for daytime.",
+      darkDescription: "Dim palette that reduces glare for focus.",
+      languageTitle: "Language",
+      languageDescription: "Switch between languages.",
+    },
+    tools: {
+      title: "Tools",
+      description: "Manage the configuration and enabled status of MCP tools.",
+      adminRequired: "Admin privileges are required to manage MCP tools.",
+      empty: "No MCP tools configured.",
+    },
+    channels: {
+      title: "Channels",
+      description:
+        "Connect IM accounts that can send messages to DeerFlow from outside the browser.",
+      disabled:
+        "Channel connections are not enabled on this server. Ask an administrator to enable channel_connections.",
+    },
+    integrations: {
+      loadFailed: "Failed to load config",
+      saveSuccess: "Config saved",
+      saveFailed: "Failed to save config",
+      status: {
+        configured: "Configured",
+        notConfigured: "Not configured",
+      },
+      ragflow: {
+        title: "RAGFlow",
+        description:
+          "Use RAGFlow as the knowledge-base backend for creative libraries.",
+        enabled: "Enable RAGFlow",
+        baseUrl: "RAGFlow base URL, e.g. http://localhost:9380",
+        apiKey: "RAGFlow API Key",
+        apiKeyExists: "RAGFlow API Key is already saved",
+        embeddingModel: "Embedding model",
+        chunkMethod: "Chunk method, e.g. naive",
+        chunkTokenNum: "Chunk token count",
+      },
+      fastgpt: {
+        title: "FastGPT",
+        description:
+          "Use FastGPT cloud or a self-hosted FastGPT API as the knowledge-base backend for creative libraries.",
+        enabled: "Enable FastGPT",
+        baseUrl: "FastGPT API base URL, e.g. https://cloud.fastgpt.cn/api",
+        apiKey: "FastGPT API Key",
+        apiKeyExists: "FastGPT API Key is already saved",
+        defaultDatasetId: "Default FastGPT knowledge-base datasetId",
+        searchLimit: "Search limit, e.g. 5000",
+        similarity: "Similarity threshold, e.g. 0.2",
+        searchMode: "Search mode, e.g. embedding",
+        usingRerank: "Use rerank",
+        vectorModel: "Vector model",
+        agentModel: "Agent model",
+        vlmModel: "VLM model",
+        trainingType: "Training type, e.g. chunk",
+        chunkSettingMode: "Chunk setting mode, e.g. auto",
+      },
+      imageGeneration: {
+        title: "Image generation",
+        description:
+          "Connect an OpenAI-compatible image generation API for agent-created thumbnails, storyboards, covers, and visual assets.",
+        enabled: "Enable image generation",
+        baseUrl: "Image API base URL, e.g. https://api.openai.com/v1",
+        apiKey: "Image generation API Key",
+        apiKeyExists: "Image generation API Key is already saved",
+        model: "Image model id",
+        defaultSize: "Default size or ratio, e.g. 1024x1024 or 16:9",
+        quality: "Quality or resolution, e.g. standard, hd, 1K, 2K",
+      },
+      videoGeneration: {
+        title: "Video generation",
+        description:
+          "Connect a video generation API. The agent must confirm settings with the user before generating.",
+        enabled: "Enable video generation",
+        baseUrl: "Video API base URL, e.g. https://toapis.com/v1",
+        apiKey: "Video generation API Key",
+        apiKeyExists: "Video generation API Key is already saved",
+        textToVideo: "Text to video",
+        model: "Text-to-video model id, e.g. seedance-2-fast",
+        defaultAspectRatio: "Default ratio, e.g. 9:16",
+        defaultDuration: "Default duration in seconds",
+        quality: "Resolution, e.g. 720p",
+        firstFrameToVideo: "First-frame / image to video",
+        firstFrameModel: "First-frame model id, e.g. wan2.2-i2v-flash",
+        firstFrameAspectRatio: "First-frame default ratio, e.g. 16:9",
+        firstFrameDuration: "First-frame default duration in seconds",
+        firstFrameQuality: "First-frame resolution, e.g. 720P",
+        referenceImageToVideo: "Reference image to video",
+        referenceImageModel: "Reference-image model id, e.g. wan2.2-i2v-flash",
+        referenceImageAspectRatio: "Reference-image default ratio, e.g. 16:9",
+        referenceImageDuration: "Reference-image default duration in seconds",
+        referenceImageQuality: "Reference-image resolution, e.g. 720P",
+        videoEdit: "Video editing",
+        editModel: "Video edit model id, e.g. wan2.7-videoedit",
+        editResolution: "Video edit resolution, e.g. 1080P",
+      },
+      llm: {
+        title: "Large model",
+        description:
+          "Configured backend models from config.yaml. The first model is the default model used by the workspace.",
+        saveSuccess: "Model config saved",
+        saveFailed: "Failed to save model config",
+        defaultModel: "Default",
+        addModel: "Add model",
+        saveModel: "Save model",
+        makeDefault: "Set as default",
+        name: "Config name",
+        displayName: "Display name",
+        use: "Provider class path",
+        baseUrl: "Base URL",
+        apiKey: "API Key",
+        apiKeyExists: "API Key is already saved",
+        model: "Provider model id",
+        supportsThinking: "Thinking",
+        supportsReasoningEffort: "Reasoning",
+        supportsVision: "Vision",
+      },
+    },
+    skills: {
+      title: "Agent Skills",
+      description:
+        "Manage the configuration and enabled status of the agent skills.",
+      createSkill: "Create skill",
+      emptyTitle: "No agent skill yet",
+      emptyDescription:
+        "Put your agent skill folders under the `/skills/custom` folder under the root folder of DeerFlow.",
+      emptyButton: "Create Your First Skill",
+      adminRequired: "Admin privileges are required to manage agent skills.",
+      installAdminRequired:
+        "Admin privileges are required to install agent skills.",
+    },
+    notification: {
+      title: "Notification",
+      description:
+        "DeerFlow only sends a completion notification when the window is not active. This is especially useful for long-running tasks so you can switch to other work and get notified when done.",
+      requestPermission: "Request notification permission",
+      deniedHint:
+        "Notification permission was denied. You can enable it in your browser's site settings to receive completion alerts.",
+      testButton: "Send test notification",
+      testTitle: "DeerFlow",
+      testBody: "This is a test notification.",
+      notSupported: "Your browser does not support notifications.",
+      disableNotification: "Disable notification",
+    },
+    account: {
+      profileTitle: "Profile",
+      email: "Email",
+      role: "Role",
+      ssoProvider: "SSO",
+      changePasswordTitle: "Change Password",
+      changePasswordDescription: "Update your account password.",
+      ssoPasswordDescription: "Password is managed by your SSO provider.",
+      ssoPasswordMessage:
+        "This account signs in with {provider}, so DeerFlow cannot manage or change its password here. Use your SSO provider's account settings instead.",
+      currentPassword: "Current password",
+      newPassword: "New password",
+      confirmNewPassword: "Confirm new password",
+      passwordMismatch: "New passwords do not match",
+      passwordTooShort: "Password must be at least 8 characters",
+      passwordChangedSuccess: "Password changed successfully",
+      networkError: "Network error. Please try again.",
+      updating: "Updating...",
+      updatePassword: "Update Password",
+      signOut: "Sign Out",
+    },
+    acknowledge: {
+      emptyTitle: "Acknowledgements",
+      emptyDescription: "Credits and acknowledgements will show here.",
+    },
+  },
+  login: {
+    signInTitle: "Sign in to your account",
+    createAccountTitle: "Create a new account",
+    email: "Email",
+    emailPlaceholder: "you@example.com",
+    password: "Password",
+    passwordPlaceholder: "•••••••",
+    pleaseWait: "Please wait...",
+    signIn: "Sign In",
+    createAccount: "Create Account",
+    createAdminAccount: "Create admin account",
+    adminSetupRequiredTitle: "Administrator setup is required",
+    adminSetupRequiredDescription:
+      "DeerFlow needs an administrator account before new regular accounts can be created.",
+    orContinueWith: "Or continue with",
+    ssoHint:
+      "If your account uses single sign-on, sign in with the option below instead.",
+    continueWith: (provider: string) => `Continue with ${provider}`,
+    noAccountSignUp: "Don't have an account? Sign up",
+    haveAccountSignIn: "Already have an account? Sign in",
+    backToHome: "← Back to home",
+    networkError: "Network error. Please try again.",
+    authFailed: "Authentication failed.",
+    errors: {
+      sso_failed: "SSO login failed. Please try again or use email login.",
+      sso_cancelled: "SSO login was cancelled.",
+      sso_account_exists:
+        "An account with this email already exists. Please sign in with your password or contact your administrator.",
+      sso_not_allowed:
+        "SSO login is not allowed for your account. Contact your administrator.",
+    },
+  },
+};
